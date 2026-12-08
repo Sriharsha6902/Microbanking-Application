@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'microbank.tools'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21) // Change to 17 if your local JDK is 17
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('io.modelcontextprotocol.sdk:mcp-bom:1.1.1')
+    implementation 'io.modelcontextprotocol.sdk:mcp'
+
+    implementation 'com.github.javaparser:javaparser-core:3.26.3'
+    implementation 'org.xerial:sqlite-jdbc:3.49.1.0'
+    implementation 'org.yaml:snakeyaml:2.3'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.3'
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+}
+
+application {
+    mainClass = 'microbank.mcp.MicrobankMcpServer'
+}
